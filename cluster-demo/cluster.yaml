@@ -85,7 +85,7 @@ spec:
   kubernetesVersion: v1.36.7+rke2r1
   # credenziale "harvester" di Rancher (Cluster Management › Cloud Credentials): cambia a ogni ricostruzione del
   # laboratorio, lo script di preparazione la controlla e la aggiorna qui
-  cloudCredentialSecretName: cattle-global-data:cc-fgtk7
+  cloudCredentialSecretName: cattle-global-data:cc-pcmts
   rkeConfig:
     machineGlobalConfig:
       cni: calico
