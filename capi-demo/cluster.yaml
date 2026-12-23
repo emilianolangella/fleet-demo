@@ -1,5 +1,5 @@
 # Cluster RKE2 "demo-capi" in Harvester con Cluster API (provider CAPHV e CAPRKE2, Rancher Turtles):
-# - control plane: RKE2ControlPlane con 1 nodo, dietro il LoadBalancer di Harvester su 192.168.1.248
+# - control plane: RKE2ControlPlane con 1 nodo, dietro il LoadBalancer di Harvester su 192.168.1.216
 # - worker: MachineDeployment con replicas 0; per la demo si porta a 1 (commit e push)
 # Nodi Ubuntu 24.04 (immagine cloud default/ubuntu-2404) con IP dal DHCP.
 apiVersion: cluster.x-k8s.io/v1beta2
@@ -34,8 +34,8 @@ spec:
       vmNetwork: default/lan
       subnet: 192.168.1.0/24
       gateway: 192.168.1.254
-      rangeStart: 192.168.1.248
-      rangeEnd: 192.168.1.248
+      rangeStart: 192.168.1.216
+      rangeEnd: 192.168.1.216
     listeners:
     - name: rke2-server
       port: 9345
@@ -47,7 +47,7 @@ kind: RKE2ControlPlane
 metadata:
   name: demo-capi-control-plane
 spec:
-  version: v1.36.6+rke2r1
+  version: v1.36.7+rke2r1
   replicas: 1
   rolloutStrategy:
     type: RollingUpdate
@@ -127,7 +127,7 @@ spec:
   template:
     spec:
       clusterName: demo-capi
-      version: v1.36.6+rke2r1
+      version: v1.36.7+rke2r1
       bootstrap:
         configRef:
           apiGroup: bootstrap.cluster.x-k8s.io
