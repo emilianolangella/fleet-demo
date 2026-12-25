@@ -15,9 +15,10 @@ networkInfo: '{"interfaces":[{"networkName":"default/lan"}]}'
 sshUser: sles
 userData: |
   #cloud-config
-  # User data per i nodi in Harvester (SL Micro 6.2), lo stesso della demo 3 (lab/demo/3-cluster-rke2-userdata.yaml)
+  # User data per i nodi in Harvester (SL Micro 6.2), lo stesso della demo 3 (repository kong,
+  # lab/rancher-suite/demo/3-cluster-rke2-userdata.yaml)
   # 1. Ciclo di ordinamento di SL Micro 6.2 fra health-checker e cloud-final: senza cloud-final non parte l'agente di
-  #    Rancher (dettagli in ../rancher/scripts/rke2-userdata.yaml); bootcmd li riavvia 20 secondi dopo.
+  #    Rancher (dettagli in lab/shared/rancher/scripts/rke2-userdata.yaml); bootcmd li riavvia 20 secondi dopo.
   # 2. DNS solo da Pi-hole per RKE2: il router dà anche il suo DNS IPv6, che non conosce i nomi del laboratorio, e il
   #    cluster agent non trovava Rancher. Il drop-in in config.yaml.d evita di toccare la configurazione del cluster.
   bootcmd:
@@ -58,9 +59,10 @@ networkInfo: '{"interfaces":[{"networkName":"default/lan"}]}'
 sshUser: sles
 userData: |
   #cloud-config
-  # User data per i nodi in Harvester (SL Micro 6.2), lo stesso della demo 3 (lab/demo/3-cluster-rke2-userdata.yaml)
+  # User data per i nodi in Harvester (SL Micro 6.2), lo stesso della demo 3 (repository kong,
+  # lab/rancher-suite/demo/3-cluster-rke2-userdata.yaml)
   # 1. Ciclo di ordinamento di SL Micro 6.2 fra health-checker e cloud-final: senza cloud-final non parte l'agente di
-  #    Rancher (dettagli in ../rancher/scripts/rke2-userdata.yaml); bootcmd li riavvia 20 secondi dopo.
+  #    Rancher (dettagli in lab/shared/rancher/scripts/rke2-userdata.yaml); bootcmd li riavvia 20 secondi dopo.
   # 2. DNS solo da Pi-hole per RKE2: il router dà anche il suo DNS IPv6, che non conosce i nomi del laboratorio, e il
   #    cluster agent non trovava Rancher. Il drop-in in config.yaml.d evita di toccare la configurazione del cluster.
   bootcmd:

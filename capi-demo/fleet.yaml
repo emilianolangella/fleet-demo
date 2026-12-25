@@ -1,10 +1,10 @@
 # Cluster "demo-capi" definito su Git con oggetti standard di Cluster API: Fleet li applica al cluster local di
 # Rancher (workspace fleet-local), i provider di Turtles (CAPRKE2) e CAPHV creano le VM in Harvester e Turtles importa
-# il cluster in Rancher. Guida: lab/demo/6-cluster-capi.md nel repository kong.
+# il cluster in Rancher. Guida: lab/rancher-suite/demo/6-cluster-capi.md nel repository kong.
 # Il namespace capi-demo e il secret hv-identity-secret (kubeconfig di Harvester) non stanno su Git: li crea lo
 # script di preparazione su kong.
 defaultNamespace: capi-demo
 # Cancellando il GitRepo Fleet toglierebbe tutti gli oggetti insieme: HarvesterCluster sparisce prima delle
 # HarvesterMachine e la cancellazione delle VM si blocca (provato il 31/10/2026). Così gli oggetti restano e il cluster
-# si cancella togliendo solo l'oggetto Cluster (6-cluster-capi.sh cancella): Cluster API toglie il resto in ordine
+# si cancella togliendo solo l'oggetto Cluster (6-cluster-capi.sh delete): Cluster API toglie il resto in ordine
 keepResources: true
