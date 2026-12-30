@@ -17,7 +17,7 @@ Demo di Fleet (Rancher continuous delivery) per il laboratorio di kong.
   cloud-init) e una VM `base-vm` su 192.168.1.224, commentata in `kustomization.yaml`: togliendo il `#` Fleet la crea.
   GitRepo nel workspace `fleet-default`, path `harvester-base`, destinazione i cluster con l'etichetta
   `provider.cattle.io: harvester`. Prima della demo `lab/rancher-suite/demo/8-harvester-base.sh prepare` nel repository
-  kong. Scritta il 30/12/2026, non ancora provata
+  kong, dopo `delete`. Provata il 30/12/2026
 - `podinfo/fleet.yaml`: [podinfo](https://github.com/stefanprodan/podinfo) dal chart Helm ufficiale, 2 repliche,
   ingress su https://podinfo.digitalairlines.com con certificato della CA del laboratorio (ClusterIssuer `lab-ca`).
 
