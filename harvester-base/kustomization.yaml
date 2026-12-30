@@ -7,4 +7,4 @@ resources:
   - keypair.yaml
   - cloud-init.yaml
   # The demo: remove the "#" from the next line and commit, and the VM is created in Harvester
-  - vm.yaml
+  #- vm.yaml
