@@ -1,0 +1,21 @@
+# Cloud Configuration Template, offered by the Harvester UI when a VM is created. No passwords, SSH keys only
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: base-user
+  namespace: harvester-base
+  labels:
+    harvesterhci.io/cloud-init-template: user
+data:
+  cloudInit: |
+    #cloud-config
+    timezone: Europe/Rome
+    users:
+      - name: emiliano
+        sudo: ALL=(ALL) NOPASSWD:ALL
+        shell: /bin/bash
+        ssh_authorized_keys:
+          - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK4yPGP252ypLbjzNdkiOfJ44O3RFUBqWLUvrKypLPJK emiliano@kong
+          - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHz9Qi5Jp33BtXgzwq1HRERCNjZTlNBknbNHKeIZljHG emiliano@rodan
+    runcmd:
+      - [systemctl, enable, --now, qemu-guest-agent]

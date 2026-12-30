@@ -1,0 +1,63 @@
+# SLES 15 SP7 VM on 192.168.1.224, from the image default/sles15sp7 already in Harvester. The storageClassName "lh-..."
+# belongs to that image and changes when the cluster is rebuilt: 8-harvester-base.sh prepare (kong) updates it here
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: base-vm
+  namespace: harvester-base
+  labels:
+    harvesterhci.io/creator: harvester
+    harvesterhci.io/os: sles
+  annotations:
+    harvesterhci.io/volumeClaimTemplates: '[{"metadata":{"name":"base-vm-disk-0","annotations":{"harvesterhci.io/imageId":"default/sles15sp7"}},"spec":{"accessModes":["ReadWriteMany"],"resources":{"requests":{"storage":"20Gi"}},"volumeMode":"Block","storageClassName":"lh-set-by-prepare"}}]'
+spec:
+  runStrategy: RerunOnFailure
+  template:
+    metadata:
+      labels:
+        harvesterhci.io/vmName: base-vm
+    spec:
+      hostname: base-vm
+      evictionStrategy: LiveMigrateIfPossible
+      domain:
+        cpu: {cores: 2, sockets: 1, threads: 1}
+        memory: {guest: 4Gi}
+        resources:
+          limits: {cpu: "2", memory: 4Gi}
+        devices:
+          disks:
+            - {name: disk-0, bootOrder: 1, disk: {bus: virtio}}
+            - {name: cloudinitdisk, disk: {bus: virtio}}
+          interfaces:
+            - {name: lan, model: virtio, bridge: {}}
+      networks:
+        - {name: lan, multus: {networkName: harvester-base/lan-git}}
+      volumes:
+        - {name: disk-0, persistentVolumeClaim: {claimName: base-vm-disk-0}}
+        - name: cloudinitdisk
+          cloudInitNoCloud:
+            userData: |
+              #cloud-config
+              timezone: Europe/Rome
+              users:
+                - name: emiliano
+                  sudo: ALL=(ALL) NOPASSWD:ALL
+                  shell: /bin/bash
+                  ssh_authorized_keys:
+                    - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK4yPGP252ypLbjzNdkiOfJ44O3RFUBqWLUvrKypLPJK emiliano@kong
+                    - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHz9Qi5Jp33BtXgzwq1HRERCNjZTlNBknbNHKeIZljHG emiliano@rodan
+              runcmd:
+                - [sed, -i, -e, 's/^NETCONFIG_DNS_STATIC_SERVERS=.*/NETCONFIG_DNS_STATIC_SERVERS="192.168.1.1"/', -e, 's/^NETCONFIG_DNS_STATIC_SEARCHLIST=.*/NETCONFIG_DNS_STATIC_SEARCHLIST="digitalairlines.com"/', /etc/sysconfig/network/config]
+                - [netconfig, update, -f]
+                - [systemctl, enable, --now, qemu-guest-agent]
+            networkData: |
+              version: 1
+              config:
+                - type: physical
+                  name: eth0
+                  subnets:
+                    - type: static
+                      address: 192.168.1.224/24
+                      gateway: 192.168.1.254
+                      dns_nameservers: [192.168.1.1]
+                      dns_search: [digitalairlines.com]

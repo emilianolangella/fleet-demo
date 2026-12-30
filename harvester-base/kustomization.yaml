@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - storageclass.yaml
+  - network.yaml
+  - image.yaml
+  - keypair.yaml
+  - cloud-init.yaml
+  # The demo: remove the "#" from the next line and commit, and the VM is created in Harvester
+  #- vm.yaml

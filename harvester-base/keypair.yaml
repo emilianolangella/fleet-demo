@@ -1,0 +1,8 @@
+# Public keys only: this repository is public
+apiVersion: harvesterhci.io/v1beta1
+kind: KeyPair
+metadata:
+  name: admin
+  namespace: harvester-base
+spec:
+  publicKey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK4yPGP252ypLbjzNdkiOfJ44O3RFUBqWLUvrKypLPJK emiliano@kong

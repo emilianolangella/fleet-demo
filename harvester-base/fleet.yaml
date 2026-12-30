@@ -1,0 +1,5 @@
+# Baseline of a Harvester (SUSE Virtualization) cluster defined in Git: Fleet applies it to the clusters imported in
+# Rancher with the label provider.cattle.io=harvester (GitRepo in the workspace fleet-default). Guide:
+# lab/rancher-suite/demo/8-harvester-base.md in the kong repository. Idea: harvester/harvester-fleet-examples.
+# The objects are listed in kustomization.yaml
+defaultNamespace: harvester-base

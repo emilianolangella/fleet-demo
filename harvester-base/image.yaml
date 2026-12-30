@@ -1,0 +1,14 @@
+# Harvester downloads the image by itself (about 340 MB); its copies are those of the StorageClass in the annotation
+apiVersion: harvesterhci.io/v1beta1
+kind: VirtualMachineImage
+metadata:
+  name: leap160
+  namespace: harvester-base
+  annotations:
+    harvesterhci.io/storageClassName: harvester-base-r1
+  labels:
+    harvesterhci.io/os-type: openSUSE
+spec:
+  displayName: leap160
+  sourceType: download
+  url: https://download.opensuse.org/distribution/leap/16.0/appliances/Leap-16.0-Minimal-VM.x86_64-Cloud.qcow2
