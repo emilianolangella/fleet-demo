@@ -9,7 +9,7 @@ metadata:
 data:
   cloudInit: |
     #cloud-config
-    timezone: Europe/Rome
+    timezone: UTC
     users:
       - name: emiliano
         sudo: ALL=(ALL) NOPASSWD:ALL
