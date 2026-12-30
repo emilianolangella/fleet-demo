@@ -9,7 +9,7 @@ metadata:
     harvesterhci.io/creator: harvester
     harvesterhci.io/os: sles
   annotations:
-    harvesterhci.io/volumeClaimTemplates: '[{"metadata":{"name":"base-vm-disk-0","annotations":{"harvesterhci.io/imageId":"default/sles15sp7"}},"spec":{"accessModes":["ReadWriteMany"],"resources":{"requests":{"storage":"20Gi"}},"volumeMode":"Block","storageClassName":"lh-set-by-prepare"}}]'
+    harvesterhci.io/volumeClaimTemplates: '[{"metadata":{"name":"base-vm-disk-0","annotations":{"harvesterhci.io/imageId":"default/sles15sp7"}},"spec":{"accessModes":["ReadWriteMany"],"resources":{"requests":{"storage":"20Gi"}},"volumeMode":"Block","storageClassName":"lh-4248fc53-0cb6-4c1e-b1f2-966a45d75bf5"}}]'
 spec:
   runStrategy: RerunOnFailure
   template:
