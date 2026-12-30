@@ -29,7 +29,9 @@ spec:
             - {name: disk-0, bootOrder: 1, disk: {bus: virtio}}
             - {name: cloudinitdisk, disk: {bus: virtio}}
           interfaces:
-            - {name: lan, model: virtio, bridge: {}}
+            # Fixed MAC: Harvester would generate one, and the next commit, applied again by Fleet, would remove it (VM
+            # to be restarted, GitRepo NotReady)
+            - {name: lan, model: virtio, macAddress: "02:00:00:00:02:24", bridge: {}}
       networks:
         - {name: lan, multus: {networkName: harvester-base/lan-git}}
       volumes:
